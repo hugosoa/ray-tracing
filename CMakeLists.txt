@@ -25,6 +25,7 @@ add_executable(raytracer
   src/ray/ray.cpp
   src/geometry/sphere.cpp
   src/geometry/plane.cpp
+  src/geometry/triangle.cpp
   src/scene/scene.cpp
   src/camera/camera.cpp
   src/colour/colour.cpp
@@ -54,6 +55,7 @@ add_executable(tests
   tests/ray/ray_test.cpp
   tests/geometry/sphere_test.cpp
   tests/geometry/plane_test.cpp
+  tests/geometry/triangle_test.cpp
   tests/scene/scene_test.cpp
   tests/colour/colour_test.cpp
   tests/camera/camera_test.cpp
@@ -66,6 +68,7 @@ add_executable(tests
   src/ray/ray.cpp
   src/geometry/sphere.cpp
   src/geometry/plane.cpp
+  src/geometry/triangle.cpp
   src/scene/scene.cpp
   src/camera/camera.cpp
   src/colour/colour.cpp
