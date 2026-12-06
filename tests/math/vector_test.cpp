@@ -274,3 +274,38 @@ TEST_CASE("A normalised vector keeps the same direction", "[vector][normalised]"
     REQUIRE(result.getY() == Catch::Approx(0.0));
     REQUIRE(result.getZ() == Catch::Approx(1.0));
 }
+
+// ---------- cross ----------
+
+TEST_CASE("The cross product of the x and y axes is the z axis", "[vector][cross]") {
+    Vector c = Vector(1.0, 0.0, 0.0).cross(Vector(0.0, 1.0, 0.0));
+
+    REQUIRE(c.getX() == 0.0);
+    REQUIRE(c.getY() == 0.0);
+    REQUIRE(c.getZ() == 1.0);
+}
+
+TEST_CASE("The cross product computes each component", "[vector][cross]") {
+    // (3*7 - 4*6, 4*5 - 2*7, 2*6 - 3*5) = (-3, 6, -3)
+    Vector c = Vector(2.0, 3.0, 4.0).cross(Vector(5.0, 6.0, 7.0));
+
+    REQUIRE(c.getX() == -3.0);
+    REQUIRE(c.getY() == 6.0);
+    REQUIRE(c.getZ() == -3.0);
+}
+
+TEST_CASE("The cross product is perpendicular to both vectors", "[vector][cross]") {
+    Vector a(2.0, 3.0, 4.0);
+    Vector b(5.0, 6.0, 7.0);
+
+    Vector c = a.cross(b);
+
+    REQUIRE(c.dot(a) == 0.0);
+    REQUIRE(c.dot(b) == 0.0);
+}
+
+TEST_CASE("Swapping the vectors flips the cross product", "[vector][cross]") {
+    Vector c = Vector(0.0, 1.0, 0.0).cross(Vector(1.0, 0.0, 0.0));
+
+    REQUIRE(c.getZ() == -1.0);
+}

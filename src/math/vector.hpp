@@ -27,6 +27,10 @@ public:
     // Dot product: x1*x2 + y1*y2 + z1*z2.
     double dot(const Vector& other) const;
 
+    // Cross product: a vector perpendicular to both this one and `other`.
+    // (y1*z2 - z1*y2, z1*x2 - x1*z2, x1*y2 - y1*x2)
+    Vector cross(const Vector& other) const;
+
     // Length (norm) of the vector.
     double length() const;
 
