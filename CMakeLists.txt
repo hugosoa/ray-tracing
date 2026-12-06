@@ -18,6 +18,19 @@ FetchContent_MakeAvailable(lodepng)
 add_library(lodepng STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
 target_include_directories(lodepng PUBLIC ${lodepng_SOURCE_DIR})
 
+# stb: stb_image_write saves JPEG, stb_image reads it back in tests (ADR 0008).
+# It has no release tags, so it is pinned to a commit. Header-only: the
+# implementations are compiled in src/io/jpeg_saver.cpp and the JPEG tests.
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG        6b5799bae8a1fe3792691ef4b72ae26434c3e799
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb INTERFACE)
+target_include_directories(stb INTERFACE ${stb_SOURCE_DIR})
+
 # Main executable
 add_executable(raytracer
   src/main.cpp
@@ -31,13 +44,14 @@ add_executable(raytracer
   src/colour/colour.cpp
   src/image/image.cpp
   src/io/png_saver.cpp
+  src/io/jpeg_saver.cpp
   src/material/flat_shader.cpp
   src/material/lambert_shader.cpp
   src/light/light.cpp
 )
 # Lets the code write #include "math/vector.hpp"
 target_include_directories(raytracer PRIVATE src)
-target_link_libraries(raytracer PRIVATE lodepng)
+target_link_libraries(raytracer PRIVATE lodepng stb)
 
 # Testing
 FetchContent_Declare(
@@ -61,6 +75,7 @@ add_executable(tests
   tests/camera/camera_test.cpp
   tests/image/image_test.cpp
   tests/io/png_saver_test.cpp
+  tests/io/jpeg_saver_test.cpp
   tests/material/flat_shader_test.cpp
   tests/material/lambert_shader_test.cpp
   tests/light/light_test.cpp
@@ -74,13 +89,14 @@ add_executable(tests
   src/colour/colour.cpp
   src/image/image.cpp
   src/io/png_saver.cpp
+  src/io/jpeg_saver.cpp
   src/material/flat_shader.cpp
   src/material/lambert_shader.cpp
   src/light/light.cpp
 )
 # Lets the tests write #include "math/vector.hpp"
 target_include_directories(tests PRIVATE src)
-target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng)
+target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng stb)
 
 include(CTest)
 include(Catch)
