@@ -3,13 +3,14 @@
 #include "math/vector.hpp"
 #include "geometry/sphere.hpp"
 #include "geometry/plane.hpp"
+#include "geometry/triangle.hpp"
 #include "scene/scene.hpp"
 #include "colour/colour.hpp"
 #include "material/lambert_shader.hpp"
 #include "light/light.hpp"
 #include "camera/camera.hpp"
 #include "image/image.hpp"
-#include "io/png_saver.hpp"
+#include "io/jpeg_saver.hpp"
 
 int main() {
     std::cout << "Hello, Raytracer!\n";
@@ -31,10 +32,15 @@ int main() {
     auto grey = std::make_shared<LambertShader>(Colour(0.8, 0.8, 0.8));
     scene.add(std::make_unique<Plane>(Vector(0, -5, 0), Vector(0, 1, 0), grey));
 
+    // Blue triangle standing on the floor, right of the sphere, facing the camera:
+    // its normal (B - A) x (C - A) is (0, 0, -1).
+    auto blue = std::make_shared<LambertShader>(Colour(0.2, 0.5, 1));
+    scene.add(std::make_unique<Triangle>(Vector(6, -5, 10), Vector(8, 1, 10), Vector(10, -5, 10), blue));
+
     Image image = camera.render(scene, imageWidth, imageHeight);
 
-    PngSaver saver = PngSaver();
-    saver.save(image, "image.png");
+    JpegSaver saver = JpegSaver();
+    saver.save(image, "image.jpg");
 
     return 0;
 }
